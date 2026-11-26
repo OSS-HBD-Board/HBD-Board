@@ -4,7 +4,7 @@
 
 ---
 
-##  Hướng dẫn cài đặt & Chạy (Local)
+##  Hướng dẫn cài đặt & Chạy (Local)   00
 
 Trước tiên, hãy đảm bảo máy bạn đã cài **Node.js** (v20 trở lên) và **git**.
 
