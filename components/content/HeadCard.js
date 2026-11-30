@@ -13,33 +13,25 @@ const HeadCard = () => {
 
   return (
     <div className="headCard-container w-full mb-12 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-      <div>
-        <div>
-          <input
+      <div className="flex flex-col items-center gap-6 py-12">
+          <input className="text-3xl text-center w-full"
             type="text"
             placeholder="첫 번째 줄"
             value={line1}
             onChange={(e) => setLine1(e.target.value)}
           />
-        </div>
-
-        <div>
-          <input
+          <input className="text-3xl text-center w-full"
             type="text"
             placeholder="두 번째 줄"
             value={line2}
             onChange={(e) => setLine2(e.target.value)}
           />
-        </div>
-
-        <div>
-          <input
+          <input className="text-3xl text-center w-full"
             type="text"
             placeholder="세 번째 줄"
             value={line3}
             onChange={(e) => setLine3(e.target.value)}
           />
-        </div>
       </div>
 
       <div className="max-w-xl mx-auto space-y-8 px-4 text-center">
