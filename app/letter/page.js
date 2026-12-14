@@ -65,20 +65,34 @@ function formatDate(iso) {
   });
 }
 
-// Round avatar with the author's first letter (DiceBear character will replace this later)
+// Author avatar: a DiceBear character generated from the author's name.
+// Same name => same seed => same character, and it uses the same style as the write page.
 const AVATAR_COLORS = [
   "bg-peach-tint text-light-on-primary-container",
   "bg-butter-tint text-light-on-secondary-container",
   "bg-pastel-blue text-light-tertiary",
 ];
 
-function InitialAvatar({ name, index, className = "w-11 h-11" }) {
+function AuthorAvatar({ name, index, className = "w-11 h-11" }) {
+  // If the image fails to load (network error etc.), show the first letter instead
+  const [failed, setFailed] = useState(false);
+
   return (
     <div
       aria-hidden="true"
-      className={`${className} ${AVATAR_COLORS[index % AVATAR_COLORS.length]} shrink-0 rounded-full border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center font-title text-title-md`}
+      className={`${className} ${AVATAR_COLORS[index % AVATAR_COLORS.length]} shrink-0 rounded-full border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex items-center justify-center font-title text-title-md`}
     >
-      {(name || "?").trim().charAt(0)}
+      {failed ? (
+        (name || "?").trim().charAt(0)
+      ) : (
+        <img
+          src={`https://api.dicebear.com/11.x/avataaars/svg?seed=${encodeURIComponent(name || "default")}`}
+          alt=""
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover"
+        />
+      )}
     </div>
   );
 }
@@ -222,7 +236,7 @@ export default function LetterPage() {
               >
                 <div className="flex flex-col gap-gutter-md">
                   <header className="flex items-center gap-gutter-sm">
-                    <InitialAvatar name={letter.author_name} index={i} />
+                    <AuthorAvatar name={letter.author_name} index={i} />
                     <div className="min-w-0">
                       <h2 className="font-title text-title-md truncate">
                         {letter.title || "제목 없는 편지"}
@@ -262,7 +276,7 @@ export default function LetterPage() {
             <>
               <DialogHeader>
                 <div className="flex items-center gap-gutter-sm pr-8 text-left">
-                  <InitialAvatar name={selected.author_name} index={selected.index} className="w-12 h-12" />
+                  <AuthorAvatar name={selected.author_name} index={selected.index} className="w-12 h-12" />
                   <div className="min-w-0">
                     <DialogTitle className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
                       {selected.title || "제목 없는 편지"}
