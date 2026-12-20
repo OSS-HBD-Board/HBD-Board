@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"; //
 import { Button } from "@/components/ui/button";
 import { Send, RefreshCcw } from "lucide-react";
 import Submit from "@/components/content/Submit";
+import useWeather from "@/hooks/useWeather";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,6 +26,7 @@ import {
 export default function WritePage() {
   const router = useRouter();
   const { data, setData, available, setAvailable } = useGuestbook();
+  const { weather } = useWeather();
 
   // If already submitted (available == false), redirect to letter
   useEffect(() => {
@@ -68,9 +70,20 @@ export default function WritePage() {
             ← 홈으로
           </button>
 
-          <p className="rounded-full bg-[#FFF0B8] px-4 py-2 text-xs font-medium text-[#806524]">
-            작성일 : {today}
-          </p>
+          <div className="flex items-center gap-2">
+            {weather && (
+              <p
+                className="rounded-full bg-[#DDEFFF] px-4 py-2 text-xs font-medium text-[#2F5878]"
+                title="편지에 함께 저장되는 현재 날씨"
+              >
+                {weather.emoji} {weather.label}
+                {weather.temp !== null ? ` ${weather.temp}°` : ""}
+              </p>
+            )}
+            <p className="rounded-full bg-[#FFF0B8] px-4 py-2 text-xs font-medium text-[#806524]">
+              작성일 : {today}
+            </p>
+          </div>
 
         </div>
         <div className="bg-white dark:bg-card border border-[#E2D8EF] dark:border-border rounded-3xl shadow-sm p-5 md:p-8 space-y-6">

@@ -1,6 +1,7 @@
 import { addLetter } from "@/lib/letters";
 import { useRouter } from "next/navigation";
 import { React, useState } from "react";
+import { loadWeather } from "@/hooks/useWeather";
 import {
   Card,
   CardContent,
@@ -58,12 +59,16 @@ const Submit = ({
     setIsSubmitting(true);
     const toastId = toast.loading("Đang gửi thư...");
 
+    // Weather at writing time (null if the API is unavailable: the letter is still saved)
+    const weather = await loadWeather();
+
     // Save to Supabase so the letter is shared across browsers.
     // supabase-js returns { data, error } instead of throwing.
     const { error: dbError } = await addLetter({
       author_name: data.name,
       title: data.title,
       content: data.message,
+      weather_emoji: weather?.emoji ?? null,
     });
     if (dbError) {
       console.error("Failed to save letter:", dbError.message);
